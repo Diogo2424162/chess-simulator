@@ -21,6 +21,7 @@ The core design separates board state and piece behavior so rules can scale clea
 
 - [x] Prototype step-by-step queen attack simulation on `int[][]` matrices (`QuennChess.java`).
 - [x] Draft initial `Board` and `Piece` inner classes, grid initialization, bounds checking, and name/symbol printing (`ChessSimulator.java`).
+- [ ] Add Board method for placing pieces.
 - [ ] Extract `Board` and `Piece` into clean standalone/top-level classes and standardize naming.
 - [ ] Port queen movement/attack logic onto the `Piece[][]` board model.
 

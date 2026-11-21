@@ -11,7 +11,8 @@ public class ChessSimulator {
         private int x;
         private int y;
         private String name;
-        Piece StarterPiece = new Piece("Clear", 'O');
+        private int[][] defaulpieceatkpatter = {{}};
+        Piece StarterPiece = new Piece("Clear", ' ',defaulpieceatkpatter);
         private boolean printName = true;
 
         Board(String name, int rows, int colums){
@@ -32,17 +33,28 @@ public class ChessSimulator {
          */
         void printBoard_pname(boolean a){
             this.printName = a;
-            System.out.printf("Board Name: "+this.name);
+            System.out.printf("\nBoard Name: "+this.name);
             for(int i = 0; i < this.x; i++){
                 System.out.print("\n|");
                 for(int j = 0; j < this.y; j++){
                     System.out.print(this.printName?this.grid[i][j].name+"|":this.grid[i][j].simbol+"|");
                 }
             }
+            System.out.print("\n");
         }
 
         boolean isInBoard(int a, int b){
             return a >= 0 && a < this.x && b >= 0 && b < this.y;
+        }
+        
+        void placePiece( Piece piece, int row, int colum, boolean display){
+            if(!this.isInBoard(row, colum)){
+                System.out.printf("\n[fail] Failed to place "+ piece.name +" into "+this.name+" row "+row+" colum "+colum+"\nCheck row and colums\n");
+                return;
+            }
+            this.grid[row][colum] = piece;
+            System.out.printf("\n[sucess] Placed piece "+piece.simbol+" in "+ this.name+ " on row|colum: "+ row+ " "+colum);
+            this.printBoard_pname(display);
         }
         
         public @Override String toString(){
@@ -52,24 +64,12 @@ public class ChessSimulator {
     class Piece{
         public String name;
         private char simbol;
-        private boolean printName = false;
-        Piece(String name, char simbol){
+        int[][] movementPattern;
+        int[] relativePosition = {0,0};
+        Piece(String name, char simbol, int[][]movementPattern){
             this.name = name;
             this.simbol = simbol;
+            this.movementPattern = movementPattern;
         }
-    }
-
-    public void main(String[] args){
-        Board tictactoe = new Board("3x3", 3, 3);
-        tictactoe.printBoard_pname(false);
-        
-        /* test for isInBoard: 
-        for(int i = -2; i <  4; i++){
-            for(int j = -2; j < 4; j++){
-                System.out.printf("\n "+i+"| "+j+": "+tictactoe.isInBoard(i, j));
-            }
-        }*/
-
-        
     }
 }

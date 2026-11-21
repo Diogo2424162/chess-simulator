@@ -1,6 +1,3 @@
-
-
-
 public class QuennChess {
     /**
      * Imrpime no console uma matriz de dados a partir rows e coums;
