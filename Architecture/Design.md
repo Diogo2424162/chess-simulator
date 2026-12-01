@@ -29,9 +29,9 @@ For example:
 
 | Piece | Movement condition |
 |---|---|
-| Rook | `dRow == 0 || dCol == 0` |
+| Rook | `dRow == 0` or `dCol == 0` |
 | Bishop | `abs(dRow) == abs(dCol)` |
-| Knight | `(2, 1)` or `(1, 2)` |
+| Knight |  `(2, 1)` or `(1, 2)` |
 | Queen | Rook or Bishop movement |
 
 *These are preliminary geometric rules, not complete chess move validation.*

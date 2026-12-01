@@ -35,11 +35,11 @@ public class Tests {
             ChessSimulator.Board tictactoe = sim.new Board("tictactoe", 3, 3);
             tictactoe.printBoard_pname(false);
 
-            int[][] player1_atk = {{},{}};
-            ChessSimulator.Piece player1 = sim.new Piece("player_1", 'X', player1_atk);
-            int[][] player2_atk = {{},{}}; 
+            
+            ChessSimulator.Piece player1 = sim.new Piece("player_1", 'X');
+            
 
-            ChessSimulator.Piece player2 = sim.new Piece("player_2", 'G', player2_atk);
+            ChessSimulator.Piece player2 = sim.new Piece("player_2", 'G');
 
             System.out.print("\nPlacing player 2 in row 2 colum 2: ");
             tictactoe.placePiece(player2, 2, 2, false);
@@ -59,10 +59,11 @@ public class Tests {
         if(test3){
             ChessSimulator.Board n = sim.new Board("n", 3, 2);
             int[][] s = {{}};
-            ChessSimulator.Piece a = sim.new Piece("name", 'Q', s);
+            ChessSimulator.Piece a = sim.new Piece("name", 'Q');
             n.printBoard_pname(false);
             n.placePiece(a, 0, 1, false);
-
+            n.movePiece(0,1,1,0);
+            // 0 0 , 1 2, -1 -2, 1 2 , se dely =0|| delx=0 || x = y && n.isboard(1,2)  
         }
     }
 }
